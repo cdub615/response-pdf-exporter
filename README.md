@@ -12,7 +12,6 @@ Placeholders still to fill in:
 | --- | --- | --- |
 | `CHROME_STORE_URL`, `EDGE_STORE_URL` | index.html | store listing links, after submission |
 | `CHROME_EXTENSION_ID`, `EDGE_EXTENSION_ID` | it-admins.html | store ids, after submission |
-| `POLAR_PORTAL_URL` | index.html | Polar customer portal (production) |
 
-Check: `grep -rn "_STORE_URL\|_EXTENSION_ID\|POLAR_PORTAL_URL" *.html`
-should print nothing once the stores and Polar production are set up.
+Check: `grep -rn "_STORE_URL\|_EXTENSION_ID" *.html`
+should print nothing once the store listings exist.
