@@ -10,7 +10,7 @@ Placeholders still to fill in:
 
 | Placeholder | Where | Value |
 | --- | --- | --- |
-| `CHROME_STORE_URL`, `EDGE_STORE_URL` | index.html | store listing links, after submission |
+| `CHROME_STORE_URL`, `EDGE_STORE_URL` | index.html | store listing links, after submission; then uncomment the buttons and remove the "Coming soon" line |
 | `CHROME_EXTENSION_ID`, `EDGE_EXTENSION_ID` | it-admins.html | store ids, after submission |
 
 Check: `grep -rn "_STORE_URL\|_EXTENSION_ID" *.html`
