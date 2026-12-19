@@ -1,0 +1,36 @@
+:root{--teal:#03787c;--teal-dark:#025e61;--ink:#1f2328;--muted:#57606a;--line:#d8dee4;--bg:#f6f8fa}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--teal)}a:hover{color:var(--teal-dark)}
+header.top{border-bottom:1px solid var(--line);background:#fff}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand img{width:32px;height:32px}
+nav a{margin-left:18px;text-decoration:none;font-size:15px}
+.hero{background:var(--teal);color:#fff;padding:64px 0 56px}
+.hero h1{font-size:44px;line-height:1.15;margin:0 0 16px;max-width:720px}
+.hero p{font-size:20px;margin:0 0 28px;max-width:680px;color:#dff1f1}
+.button{display:inline-block;background:#fff;color:var(--teal);font-weight:700;padding:12px 22px;border-radius:8px;text-decoration:none}
+.button.secondary{background:transparent;color:#fff;border:2px solid #fff;margin-left:10px}
+.hero .note{font-size:15px;margin-top:16px;color:#cbe7e7}
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+h2{font-size:28px;margin:0 0 16px}
+h3{font-size:19px;margin:24px 0 6px}
+.shot{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:18px 0 6px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.card{border:1px solid var(--line);border-radius:10px;padding:20px 22px;background:#fff}
+.card h3{margin-top:0}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--bg);font-weight:600}
+td.yes{font-weight:600}
+code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:15px}
+pre{background:var(--bg);padding:14px 16px;border-radius:8px;overflow:auto;font-size:14px}
+.page{padding:40px 0 64px}
+.page h1{font-size:36px;margin:0 0 8px}
+.meta{color:var(--muted);font-size:15px;margin-bottom:28px}
+footer{background:var(--bg);border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--muted)}
+footer a{margin-right:16px}
+@media (max-width:600px){.hero h1{font-size:32px}.button.secondary{margin:10px 0 0}}

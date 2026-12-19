@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For IT admins · Response PDF Exporter</title>
+<meta name="description" content="Permissions, data flow and extension ids for allowlisting Response PDF Exporter.">
+<link rel="icon" href="img/favicon-32.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="img/icon.svg" alt="">Response PDF Exporter</a>
+  <nav><a href="./#pricing">Pricing</a><a href="./#help">Help</a><a href="privacy.html">Privacy</a><a href="it-admins.html">IT admins</a></nav>
+</div></header>
+
+<main class="page"><div class="wrap">
+  <h1>For IT admins</h1>
+  <p class="meta">What Response PDF Exporter for Microsoft Forms can access, and what leaves the browser.</p>
+
+  <h2>Extension ids</h2>
+  <table>
+    <tr><th>Store</th><th>Id</th></tr>
+    <tr><td>Chrome Web Store</td><td><code>CHROME_EXTENSION_ID</code></td></tr>
+    <tr><td>Microsoft Edge Add-ons</td><td><code>EDGE_EXTENSION_ID</code></td></tr>
+  </table>
+
+  <h2>Permissions</h2>
+  <table>
+    <tr><th>Permission</th><th>Why</th></tr>
+    <tr><td>Runs on <code>https://forms.office.com/*</code> and <code>https://forms.cloud.microsoft/*</code></td><td>Reads the form and responses from the results page the user has open, and adds the Export PDF button. Install warning: "Read and change your data on forms.office.com and forms.cloud.microsoft".</td></tr>
+    <tr><td><code>storage</code></td><td>Saves the user's export settings, branding and, after purchase, the license key. No install warning.</td></tr>
+  </table>
+  <p>Not requested: access to other sites (<code>&lt;all_urls&gt;</code>), <code>tabs</code>, <code>downloads</code>, <code>scripting</code>, <code>identity</code>, <code>cookies</code> or <code>webRequest</code>. Files are saved with a normal browser download.</p>
+
+  <h2>Data flow</h2>
+  <ul>
+    <li><strong>Form responses:</strong> read in the browser from Forms, signed in as the user, and written only to the user's downloads. Never sent anywhere else.</li>
+    <li><strong>Network:</strong> besides Microsoft Forms itself, the only host contacted is Polar's license API, <code>https://api.polar.sh</code>, and only after a license key is entered. It receives the key, an activation id and a browser label, never form data. Opening the checkout or customer portal opens Polar's site in a new tab.</li>
+    <li><strong>No telemetry:</strong> no analytics, error reporting, remote code, CDNs or external fonts.</li>
+  </ul>
+
+  <h2>Deploying it</h2>
+  <p>To allow or force-install it with policy, use the extension id above, for example with <code>ExtensionInstallAllowlist</code> or <code>ExtensionInstallForcelist</code> (Chrome and Edge). If your policy blocks hosts for extensions (<code>runtime_blocked_hosts</code>), allow the two Forms hosts above for this extension.</p>
+  <p>Licenses are per user, for up to 3 browsers each; there is no admin console or volume licensing yet. Questions about a team purchase: <a href="mailto:SUPPORT_EMAIL">SUPPORT_EMAIL</a>.</p>
+</div></main>
+<footer><div class="wrap">
+  <p><a href="./">Home</a><a href="privacy.html">Privacy policy</a><a href="it-admins.html">For IT admins</a><a href="mailto:SUPPORT_EMAIL">SUPPORT_EMAIL</a></p>
+  <p>Response PDF Exporter is an independent product. It is not made, endorsed or supported by Microsoft. Microsoft Forms is a trademark of the Microsoft group of companies.</p>
+</div></footer>
+</body>
+</html>
