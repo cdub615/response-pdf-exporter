@@ -22,7 +22,7 @@
   <table class="stack">
     <tr><th>Store</th><th>Id</th></tr>
     <tr><td>Chrome Web Store</td><td><code>pogpookjfllejidbmoabajppofpmgicd</code></td></tr>
-    <tr><td>Microsoft Edge Add-ons</td><td><code>EDGE_EXTENSION_ID</code></td></tr>
+    <tr><td>Microsoft Edge Add-ons</td><td><code>geoioddaakoeghmaabnajiigkinlddba</code></td></tr>
   </table>
 
   <h2>Permissions</h2>
@@ -60,7 +60,7 @@
     <li>Every field is optional. Set only <code>licenseKey</code> to license users and leave branding to them.</li>
     <li><code>logo</code> is a PNG or JPEG as a data URL, at most 600 pixels on each side and about 256 KB. <code>accent</code> is a color like <code>#1f4e79</code>. Header and footer text are one line each, up to 200 characters.</li>
     <li><strong>Google Admin console:</strong> Apps &amp; extensions, select the extension, then paste the JSON above as its policy.</li>
-    <li><strong>Windows registry</strong> (Group Policy preferences or Intune): under <code>HKLM\Software\Policies\Microsoft\Edge\3rdparty\extensions\EDGE_EXTENSION_ID\policy</code> (Chrome: <code>Google\Chrome</code> in place of <code>Microsoft\Edge</code>, with <code>pogpookjfllejidbmoabajppofpmgicd</code>), add the string value <code>licenseKey</code>. Branding goes in a subkey named <code>branding</code>: strings for the text fields and DWORDs (0 or 1) for <code>pageNumbers</code> and <code>hideUnanswered</code>.</li>
+    <li><strong>Windows registry</strong> (Group Policy preferences or Intune): under <code>HKLM\Software\Policies\Microsoft\Edge\3rdparty\extensions\geoioddaakoeghmaabnajiigkinlddba\policy</code> (Chrome: <code>Google\Chrome</code> in place of <code>Microsoft\Edge</code>, with <code>pogpookjfllejidbmoabajppofpmgicd</code>), add the string value <code>licenseKey</code>. Branding goes in a subkey named <code>branding</code>: strings for the text fields and DWORDs (0 or 1) for <code>pageNumbers</code> and <code>hideUnanswered</code>.</li>
     <li>Check it at <code>edge://policy</code> or <code>chrome://policy</code> (Reload policies).</li>
   </ul>
   <p>Personal licenses are per user, for up to 3 browsers each. Questions about a Business or Enterprise purchase: <a href="mailto:support@responsepdfexporter.com">support@responsepdfexporter.com</a>.</p>
