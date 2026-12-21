@@ -32,14 +32,13 @@ td.yes{font-weight:600}
 .plans{margin:28px 0 8px}
 .plan{display:flex;flex-direction:column;position:relative}
 .plan p{margin:0 0 14px}
-.plan .button,.plan .avail{margin:auto 0 0;align-self:flex-start}
+.plan .button{margin:auto 0 0;align-self:flex-start}
 .price{font-size:30px;font-weight:700;line-height:1.2}
 .price span{font-size:16px;font-weight:400;color:var(--muted)}
 .tag{position:absolute;top:-12px;left:18px;background:#fff;font-size:13px;font-weight:700;color:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:1px 9px}
 .price.contact{font-size:24px;line-height:36px}
 .button.solid{background:var(--teal);color:#fff}
 .button.solid:hover{background:var(--teal-dark);color:#fff}
-.avail{color:var(--muted);font-weight:600;border:1px dashed var(--line);border-radius:8px;padding:10px 16px}
 code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:15px;overflow-wrap:anywhere}
 pre{background:var(--bg);padding:14px 16px;border-radius:8px;overflow:auto;font-size:14px}
 .page{padding:40px 0 64px}
