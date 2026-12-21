@@ -36,13 +36,34 @@
   <h2>Data flow</h2>
   <ul>
     <li><strong>Form responses:</strong> read in the browser from Forms, signed in as the user, and written only to the user's downloads. Never sent anywhere else.</li>
-    <li><strong>Network:</strong> besides Microsoft Forms itself, the only host contacted is Polar's license API, <code>https://api.polar.sh</code>, and only after a license key is entered. It receives the key, an activation id and a browser label, never form data. Opening the checkout or customer portal opens Polar's site in a new tab.</li>
+    <li><strong>Network:</strong> besides Microsoft Forms itself, the only host contacted is Polar's license API, <code>https://api.polar.sh</code>, and only after a license key is entered. It receives the key and, for Personal keys, an activation id and a browser label, never form data. <strong>See paid plans</strong> opens this site's pricing section, and the customer portal opens Polar's site, each in a new tab.</li>
     <li><strong>No telemetry:</strong> no analytics, error reporting, remote code, CDNs or external fonts.</li>
   </ul>
 
   <h2>Deploying it</h2>
   <p>To allow or force-install it with policy, use the extension id above, for example with <code>ExtensionInstallAllowlist</code> or <code>ExtensionInstallForcelist</code> (Chrome and Edge). If your policy blocks hosts for extensions (<code>runtime_blocked_hosts</code>), allow the two Forms hosts above for this extension.</p>
-  <p>Licenses are per user, for up to 3 browsers each; there is no admin console or volume licensing yet. Questions about a team purchase: <a href="mailto:responsepdfexporter@outlook.com">responsepdfexporter@outlook.com</a>.</p>
+
+  <h2 id="business">Business license and branding by policy</h2>
+  <p>With a <a href="./#pricing">Business plan</a>, one license key covers everyone in your organization. You can push the key, and the branding every PDF uses, through the extension's managed policy, the same way for Chrome and Edge. Users then see "Licensed by your organization", can't enter or remove a key, and see the branding read-only. Policy values apply to pages already open.</p>
+  <pre><code>{
+  "licenseKey": "YOUR-BUSINESS-LICENSE-KEY",
+  "branding": {
+    "logo": "data:image/png;base64,iVBORw0KGgo...",
+    "accent": "#1f4e79",
+    "headerText": "Contoso Ltd",
+    "footerText": "Confidential",
+    "pageNumbers": true,
+    "hideUnanswered": false
+  }
+}</code></pre>
+  <ul>
+    <li>Every field is optional. Set only <code>licenseKey</code> to license users and leave branding to them.</li>
+    <li><code>logo</code> is a PNG or JPEG as a data URL, at most 600 pixels on each side and about 256 KB. <code>accent</code> is a color like <code>#1f4e79</code>. Header and footer text are one line each, up to 200 characters.</li>
+    <li><strong>Google Admin console:</strong> Apps &amp; extensions, select the extension, then paste the JSON above as its policy.</li>
+    <li><strong>Windows registry</strong> (Group Policy preferences or Intune): under <code>HKLM\Software\Policies\Microsoft\Edge\3rdparty\extensions\EDGE_EXTENSION_ID\policy</code> (Chrome: <code>Google\Chrome</code> in place of <code>Microsoft\Edge</code>, with <code>CHROME_EXTENSION_ID</code>), add the string value <code>licenseKey</code>. Branding goes in a subkey named <code>branding</code>: strings for the text fields and DWORDs (0 or 1) for <code>pageNumbers</code> and <code>hideUnanswered</code>.</li>
+    <li>Check it at <code>edge://policy</code> or <code>chrome://policy</code> (Reload policies).</li>
+  </ul>
+  <p>Personal licenses are per user, for up to 3 browsers each. Questions about a Business or Enterprise purchase: <a href="mailto:responsepdfexporter@outlook.com">responsepdfexporter@outlook.com</a>.</p>
 </div></main>
 <footer><div class="wrap">
   <p><a href="./">Home</a><a href="privacy.html">Privacy policy</a><a href="it-admins.html">For IT admins</a><a href="mailto:responsepdfexporter@outlook.com">responsepdfexporter@outlook.com</a></p>
