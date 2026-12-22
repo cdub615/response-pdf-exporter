@@ -96,6 +96,30 @@ pre code{background:none;border:0;padding:0;font-size:inherit}
 .page h2{font-size:clamp(1.45rem,1.25rem + .8vw,1.8rem);margin-top:1.8em}
 .meta{color:var(--muted);font-size:1.05rem;margin-bottom:2em;max-width:40em}
 
+.doc{display:grid;grid-template-columns:220px minmax(0,720px);column-gap:clamp(40px,6vw,96px);align-items:start}
+.doc-head{grid-column:1/-1;max-width:820px;padding-bottom:clamp(24px,3vw,40px);margin-bottom:clamp(32px,4vw,48px);border-bottom:1px solid var(--line)}
+.doc-head .meta{margin-bottom:0}
+.toc{position:sticky;top:96px;font-size:.92rem}
+.toc-title{font-weight:650;margin:0 0 10px}
+.toc ol{list-style:none;padding:0;margin:0;border-left:1px solid var(--line)}
+.toc li{margin:0}
+.toc a{display:block;padding:5px 0 5px 14px;margin-left:-1px;border-left:2px solid transparent;color:var(--muted);text-decoration:none}
+.toc a:hover{color:var(--teal);border-left-color:var(--teal)}
+.doc-body>h2:first-child{margin-top:0}
+.doc-body ul{padding-left:1.2em}
+.code-entry{padding-top:1.4em;border-top:1px solid var(--line);margin-top:1.4em;line-height:1.45}
+.doc-body h2+.code-entry{border-top:0;padding-top:0}
+.code-entry code{font-size:.82em;font-weight:600;color:var(--deep);background:var(--mist);margin-right:.4em;white-space:nowrap}
+.doc-body h3:target,.doc-body h2:target{animation:flash 1.6s ease-out}
+@keyframes flash{from{background:var(--amber-tint)}}
+@media (max-width:900px){
+  .doc{grid-template-columns:minmax(0,1fr)}
+  .toc{position:static;margin-bottom:40px;padding:18px 20px;background:var(--mist);border-radius:var(--radius)}
+  .toc ol{columns:2;column-gap:24px;border-left:0}
+  .toc a{padding-left:0;border-left:0}
+}
+@media (max-width:480px){.toc ol{columns:1}}
+
 /* Tables */
 table{border-collapse:collapse;width:100%;margin:16px 0 24px;font-size:.96rem}
 th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
@@ -113,7 +137,7 @@ th{font-weight:650;background:var(--mist)}
 .assure li::before{content:"";width:14px;height:14px;flex:none;background:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14"%3E%3Cpath d="M2.5 7.5l3 3 6-7" fill="none" stroke="%2303787c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/%3E%3C/svg%3E') center/contain no-repeat}
 
 /* The document stack: three exported responses, drawn in HTML so they stay sharp. Sized in em. */
-.stack{--s:10px;position:relative;margin:0;font-size:var(--s);width:46em;height:63em;justify-self:center}
+.pdf-stack{--s:10px;position:relative;margin:0;font-size:var(--s);width:46em;height:63em;justify-self:center}
 .sheet{position:absolute;width:36em;height:46.5em;padding:3em 3.2em;background:#fff;border:1px solid var(--line);border-radius:.4em;box-shadow:0 1px 2px rgba(30,43,46,.08),0 18px 40px -18px rgba(30,43,46,.35);font-family:var(--sans);color:#24302f;overflow:hidden}
 .sheet p{margin:0}
 .sheet .lh{display:flex;align-items:center;justify-content:space-between;font-size:1em;color:#6b7876;margin-bottom:2.4em}
@@ -141,10 +165,10 @@ th{font-weight:650;background:var(--mist)}
 }
 @keyframes settle{from{rotate:0deg;translate:0 16px;opacity:0}}
 @keyframes rise{from{translate:0 8px;opacity:0}}
-@media (max-width:1180px){.stack{--s:8.6px}}
+@media (max-width:1180px){.pdf-stack{--s:8.6px}}
 @media (max-width:900px){
   .hero-grid{grid-template-columns:1fr}
-  .stack{--s:min(9px,(100vw - 2 * var(--gutter)) / 46)}
+  .pdf-stack{--s:min(9px,(100vw - 2 * var(--gutter)) / 46)}
 }
 
 /* Browser-like frame for screenshots and file lists */
