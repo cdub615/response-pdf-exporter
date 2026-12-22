@@ -262,10 +262,21 @@ th{font-weight:650;background:var(--mist)}
   .compare th,.compare td{padding:10px 8px;font-size:.88rem}
 }
 
-/* Legacy home blocks, replaced section by section in the redesign */
-main section:not([class]){padding:64px 0}
+/* Questions */
+.faq-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(32px,6vw,88px);align-items:start}
+.faq-head p{color:var(--muted)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:20px 0;font-weight:600;font-size:1.06rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:10px;height:10px;margin-right:4px;border-right:2px solid var(--teal);border-bottom:2px solid var(--teal);rotate:45deg;translate:0 -3px;transition:rotate .15s,translate .15s}
+.faq details[open] summary::after{rotate:-135deg;translate:0 3px}
+.faq summary:hover{color:var(--teal)}
+.faq details p{margin:0 0 22px;color:var(--muted);max-width:40em}
+@media (max-width:900px){.faq-grid{grid-template-columns:minmax(0,1fr)}}
 
 @media (max-width:860px){
+  html{scroll-padding-top:110px}
   .site-header .wrap{flex-wrap:wrap;min-height:0;padding-top:10px;padding-bottom:4px;gap:6px 12px}
   .site-nav{order:3;width:calc(100% + 24px);margin:0 -12px;overflow-x:auto}
   .foot-grid{grid-template-columns:1fr 1fr}

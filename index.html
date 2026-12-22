@@ -258,19 +258,38 @@
   <p class="fine">Subscriptions renew each year. Cancel any time in <a href="https://polar.sh/response-pdf-exporter/portal">Polar's customer portal</a> and you keep the paid features until the end of the year you paid for. Polar handles the payment and sales tax and emails you the license key. Not working on your forms? See <a href="#refunds">refunds</a>.</p>
 </div></section>
 
-<section id="help"><div class="wrap">
-  <h2>Help</h2>
-  <p>Saw an error code like <code>FX-TAB</code>? The <a href="help.html">Help page</a> explains each one and what to do.</p>
-  <h3>Buying and entering your key</h3>
-  <p>Click <strong>See paid plans</strong> on the export or settings page, pick a plan on this site's <a href="#pricing">Pricing</a> section and pay through Polar. Polar emails you a license key. On the settings page (click the extension's toolbar icon), choose <strong>Already bought? Enter your key</strong> and paste it. If your browser syncs with your Google or Microsoft account, the key follows you to your other synced browsers.</p>
-  <h3>Using it in another browser</h3>
-  <p>A Personal or Lifetime key works in up to 3 browsers; a Business key has no browser limit. To move a Personal key, choose <strong>Remove key from this browser</strong> on the settings page, or free a browser in <a href="https://polar.sh/response-pdf-exporter/portal">Polar's customer portal</a>.</p>
-  <h3>The Export PDF button doesn't show</h3>
-  <p>It works in Chrome and Edge on a computer; phone and tablet browsers can't run extensions. Open your form's <strong>Responses</strong> tab and wait for it to load. If you just installed or updated the extension, reload the page. You can also get the responses as an Excel file in Forms (Open in Excel, then Download a copy) and import that file from the extension's settings page.</p>
-  <h3 id="refunds">Refunds</h3>
-  <p>Please try the free version on your own forms first. If the paid features don't work on your forms, email <a href="mailto:support@responsepdfexporter.com">support@responsepdfexporter.com</a> within 14 days of buying. If we can't fix it, you get a full refund.</p>
-  <h3>Support</h3>
-  <p>Press <strong>Email support</strong> on the error or on the settings page: it opens your email app with the diagnostics filled in (no answers, names or keys). Or email <a href="mailto:support@responsepdfexporter.com">support@responsepdfexporter.com</a> and paste what <strong>Copy diagnostics</strong> gives you. Please don't send real responses or exports; a description or a screenshot of the problem with names blurred is enough.</p>
+<section class="band mist" id="help" aria-labelledby="help-title"><div class="wrap faq-grid">
+  <div class="faq-head">
+    <h2 id="help-title">Questions</h2>
+    <p>Saw an error code like <code>FX-TAB</code>? The <a href="help.html">Help page</a> explains each one and what to do.</p>
+    <p>Anything else: <a href="mailto:support@responsepdfexporter.com">support@responsepdfexporter.com</a></p>
+  </div>
+  <div class="faq">
+    <details>
+      <summary>The Export PDF button doesn't show</summary>
+      <p>Open your form's <strong>Responses</strong> tab and wait for it to load. If you just installed or updated the extension, reload the page. You can also get the responses as an Excel file in Forms (Open in Excel, then Download a copy) and import that file from the extension's settings page.</p>
+    </details>
+    <details>
+      <summary>Does it work on a phone or tablet?</summary>
+      <p>No. It works in Chrome and Microsoft Edge on a computer (Windows, Mac, Linux or ChromeOS). Phone and tablet browsers can't run extensions like this one.</p>
+    </details>
+    <details>
+      <summary>How do I buy and enter my key?</summary>
+      <p>Click <strong>See paid plans</strong> on the export or settings page, pick a plan in <a href="#pricing">Pricing</a> and pay through Polar. Polar emails you a license key. On the settings page (click the extension's toolbar icon), choose <strong>Already bought? Enter your key</strong> and paste it. If your browser syncs with your Google or Microsoft account, the key follows you to your other synced browsers.</p>
+    </details>
+    <details>
+      <summary>Can I use my key in another browser?</summary>
+      <p>A Personal or Lifetime key works in up to 3 browsers; a Business key has no browser limit. To move a Personal key, choose <strong>Remove key from this browser</strong> on the settings page, or free a browser in <a href="https://polar.sh/response-pdf-exporter/portal">Polar's customer portal</a>.</p>
+    </details>
+    <details id="refunds">
+      <summary>Can I get a refund?</summary>
+      <p>Please try the free version on your own forms first. If the paid features don't work on your forms, email <a href="mailto:support@responsepdfexporter.com">support@responsepdfexporter.com</a> within 14 days of buying. If we can't fix it, you get a full refund.</p>
+    </details>
+    <details>
+      <summary>How do I get help with a problem?</summary>
+      <p>Press <strong>Email support</strong> on the error or on the settings page: it opens your email app with the diagnostics filled in (no answers, names or keys). Or email <a href="mailto:support@responsepdfexporter.com">support@responsepdfexporter.com</a> and paste what <strong>Copy diagnostics</strong> gives you. Please don't send real responses or exports; a description or a screenshot of the problem with names blurred is enough.</p>
+    </details>
+  </div>
 </div></section>
 </main>
 <footer class="site-footer"><div class="wrap">
@@ -290,5 +309,10 @@
   </div>
   <div class="foot-note"><p>Response PDF Exporter is an independent product. It is not made, endorsed or supported by Microsoft. Microsoft Forms is a trademark of the Microsoft group of companies.</p></div>
 </div></footer>
+<script>
+// Open a question when a link points at it (#refunds), so the answer isn't hidden.
+function openTarget() { const d = location.hash && document.querySelector(location.hash); if (d && d.tagName === "DETAILS") d.open = true; }
+openTarget(); addEventListener("hashchange", openTarget);
+</script>
 </body>
 </html>
