@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help and error codes · Response PDF Exporter</title>
+<meta name="description" content="What each Response PDF Exporter error code means and how to fix it, and how to send diagnostics to support.">
+<link rel="icon" href="img/favicon-32.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="img/icon.svg" alt="">Response PDF Exporter</a>
+  <nav><a href="./#pricing">Pricing</a><a href="help.html">Help</a><a href="privacy.html">Privacy</a><a href="it-admins.html">IT admins</a></nav>
+</div></header>
+
+<main class="page"><div class="wrap">
+  <h1>Help and error codes</h1>
+  <p class="meta">Every error in the extension shows a code like <code>FX-TAB</code>. Find it below.</p>
+
+  <h2 id="before-you-start">Before you start</h2>
+  <p>Response PDF Exporter works in Chrome and Microsoft Edge on a computer (Windows, Mac, Linux or ChromeOS). Phone and tablet browsers can't run it, so the Export PDF button won't show there.</p>
+  <p>Open your form in Microsoft Forms, go to its <strong>Responses</strong> tab and wait for it to load. The <strong>Export PDF</strong> button appears at the bottom right.</p>
+
+  <h2 id="contact">Asking for help</h2>
+  <p>Every error, and the settings page, has two buttons:</p>
+  <ul>
+    <li><strong>Copy diagnostics</strong> copies a short description of your setup and the error, and shows you exactly what was copied. It holds no answers, names, form titles or ids, and only the last 4 characters of your license key. For an export problem it includes the form's <em>shape</em>: the kinds of questions and the names of Microsoft's data fields, without any values.</li>
+    <li><strong>Email support</strong> opens your own email app with a message to <a href="mailto:support@responsepdfexporter.com">support@responsepdfexporter.com</a> and the diagnostics filled in. If they're too long for the message, paste them from your clipboard.</li>
+  </ul>
+  <p>The extension never sends diagnostics by itself. They leave your computer only if you send them. Please don't send real responses or exports.</p>
+
+  <h2 id="export">Getting the responses</h2>
+
+  <h3 id="fx-open">FX-OPEN: the export page was opened without a form</h3>
+  <p>The export page only works when opened from the <strong>Export PDF</strong> button. Go to your form's Responses tab in Microsoft Forms and press the button there.</p>
+
+  <h3 id="fx-tab">FX-TAB: the Forms tab was closed or reloaded</h3>
+  <p>The export page reads the responses through your Forms tab. Go back to that tab (or open the form again), open the Responses tab, and press <strong>Export PDF</strong> again. Keep the Forms tab open until the export finishes.</p>
+
+  <h3 id="fx-signin">FX-SIGNIN: Microsoft Forms says you're signed out</h3>
+  <p>Your Microsoft sign-in expired while the responses were loading. Sign in again on the Forms tab, reload it, and press <strong>Export PDF</strong>.</p>
+
+  <h3 id="fx-net">FX-NET: Microsoft Forms didn't answer</h3>
+  <p>The connection dropped while loading responses. Check your internet connection and try again. On a slow or busy network, exports of many responses may need a second try.</p>
+
+  <h3 id="fx-http">FX-HTTP: Microsoft Forms returned an error</h3>
+  <p>Microsoft's servers answered with an error (the number in the message, such as 503, says which). This is usually brief: wait a minute and try again. If it keeps happening, check that you can still open the form's responses in Forms itself.</p>
+
+  <h3 id="fx-format">FX-FORMAT: data in a format this version doesn't recognise</h3>
+  <p>Microsoft may have changed how Forms sends responses, or your form uses something the extension hasn't seen. Reload the Forms page and try again. If it keeps happening:</p>
+  <ul>
+    <li>Check for an update: open <code>chrome://extensions</code> or <code>edge://extensions</code>, turn on Developer mode and click <strong>Update</strong>.</li>
+    <li>Meanwhile, use the <a href="#excel">Excel import</a>.</li>
+    <li>Please press <strong>Email support</strong>. The diagnostics show which field changed, which helps us fix it quickly.</li>
+  </ul>
+
+  <h3 id="fx-reload">FX-RELOAD: export unavailable until the page is reloaded</h3>
+  <p>The button says <strong>Export unavailable: reload this page</strong> after the extension was updated or turned off and on. Reload the Forms page and the button works again.</p>
+
+  <h2 id="pdf">Building PDFs</h2>
+
+  <h3 id="fx-pdf">FX-PDF: couldn't build the PDF</h3>
+  <p>Nothing was downloaded. Try again. If it fails again for the same response, reload the Forms page and start over. If one response always fails, please press <strong>Email support</strong> and tell us its response number (not its contents).</p>
+
+  <h3 id="fx-worker">FX-WORKER: couldn't start the PDF builder</h3>
+  <p>The part of the extension that makes PDFs didn't start. Reload the export page and try again. If it still fails, restart the browser, then press <strong>Email support</strong>.</p>
+
+  <h2 id="excel">Excel import</h2>
+  <p>When the Export PDF button can't be used, get the responses as an Excel file: on the form's Responses tab choose <strong>Open in Excel</strong>, then in Excel for the web <strong>File, Save As, Download a copy</strong>. Then open the extension's settings page (its toolbar icon) and choose <strong>import the Excel file instead</strong>.</p>
+
+  <h3 id="fx-xlsx-size">FX-XLSX-SIZE: the Excel file is over 50 MB</h3>
+  <p>Export fewer responses from Forms at a time, or delete columns you don't need from a copy of the file, and import that.</p>
+
+  <h3 id="fx-xlsx-read">FX-XLSX-READ: the Excel file couldn't be read</h3>
+  <p>Choose the <code>.xlsx</code> file Forms made. CSV, ODS and older <code>.xls</code> files don't work, and neither does a file that was password protected or saved by another app.</p>
+
+  <h3 id="fx-xlsx-data">FX-XLSX-DATA: the Excel file isn't a Forms export</h3>
+  <p>The file opened, but it doesn't have the columns Forms puts in its exports (such as <strong>Id</strong>). Download a fresh copy from Forms and import it without editing it first.</p>
+
+  <h2 id="license">License</h2>
+  <p>Your key is in the receipt email from Polar. You can see your purchases and browsers in <a href="https://polar.sh/response-pdf-exporter/portal">Polar's customer portal</a>.</p>
+
+  <h3 id="fx-key-notfound">FX-KEY-NOTFOUND: Polar doesn't recognize the key</h3>
+  <p>Copy the key again from your receipt email and paste it whole. If it was refunded or revoked it no longer works. If you're sure it's right, press <strong>Email support</strong>.</p>
+
+  <h3 id="fx-key-ended">FX-KEY-ENDED: the subscription ended or was refunded</h3>
+  <p>A Personal or Business subscription that ended unlocks nothing until renewed. Renew with <strong>See paid plans</strong>, or check its status in Polar's customer portal. Lifetime keys don't end.</p>
+
+  <h3 id="fx-key-limit">FX-KEY-LIMIT: the key is in use on its maximum number of browsers</h3>
+  <p>A Personal or Lifetime key works in up to 3 browsers. Free one in Polar's customer portal, or choose <strong>Remove key from this browser</strong> on the settings page of a browser you no longer use. Then try again.</p>
+
+  <h3 id="fx-key-off">FX-KEY-OFF: this browser was removed from the license</h3>
+  <p>This browser was freed in Polar's customer portal. Click <strong>Activate again</strong> on the settings page to use it here again (it counts toward your browser limit).</p>
+
+  <h3 id="fx-key-invalid">FX-KEY-INVALID: that doesn't look like a license key</h3>
+  <p>The box was empty, or what was pasted has spaces or line breaks inside it. Copy just the key from your receipt email, with no other words, and paste it again.</p>
+
+  <h3 id="fx-key-net">FX-KEY-NET: couldn't reach Polar</h3>
+  <p>The extension couldn't reach Polar, our payment provider, to check the key. Check your connection and try again. Some company networks block payment sites; if so, try another network or ask your IT team.</p>
+
+  <h3 id="fx-key-check">FX-KEY-CHECK: couldn't re-check the license</h3>
+  <p>A key that was confirmed before keeps working offline for 30 days. After that, the extension needs to reach Polar once to confirm it. Click <strong>Re-check license</strong> when you're back online.</p>
+
+  <h3 id="fx-org-key">FX-ORG-KEY: your organization's license key isn't working</h3>
+  <p>Your IT team set the key for you through browser policy, so it can't be changed here. Ask them to check the key and its subscription in Polar. The <a href="it-admins.html">IT admin guide</a> has the details.</p>
+
+  <h3 id="fx-org-check">FX-ORG-CHECK: couldn't check your organization's license</h3>
+  <p>The extension couldn't reach Polar to check the key your IT team set. Click <strong>Re-check license</strong> when you're online. If your network blocks <code>api.polar.sh</code>, your IT team needs to allow it.</p>
+</div></main>
+<footer><div class="wrap">
+  <p><a href="./">Home</a><a href="help.html">Help</a><a href="privacy.html">Privacy policy</a><a href="it-admins.html">For IT admins</a><a href="mailto:support@responsepdfexporter.com">support@responsepdfexporter.com</a></p>
+  <p>Response PDF Exporter is an independent product. It is not made, endorsed or supported by Microsoft. Microsoft Forms is a trademark of the Microsoft group of companies.</p>
+</div></footer>
+</body>
+</html>
