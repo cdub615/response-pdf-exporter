@@ -147,14 +147,31 @@
   </ul>
 </div></section>
 
-<section><div class="wrap">
-  <h2>Private by design</h2>
-  <ul>
-    <li>Responses are read from the results page you already have open, turned into PDFs in your browser, and saved to your own downloads. Nothing from your forms is sent anywhere.</li>
-    <li>No analytics, no tracking, no ads, no remote code.</li>
-    <li>The only network calls are license checks with Polar, our payment provider, after you enter a license key. They carry the key, never your form data.</li>
+<section class="band deep" id="privacy" aria-labelledby="privacy-title"><div class="wrap">
+  <div class="band-head">
+    <h2 id="privacy-title">Private by design</h2>
+    <p>Consent forms, applications and evaluations hold personal details. Response PDF Exporter never needs to see them: the whole export happens on your computer.</p>
+  </div>
+
+  <figure class="flow" aria-labelledby="flow-caption">
+    <ol class="flow-path">
+      <li><span class="flow-name">Microsoft Forms</span><span class="flow-note">The results page you already have open, signed in as you</span></li>
+      <li class="flow-main"><span class="flow-name">Your browser</span><span class="flow-note">Reads the responses and makes the PDFs</span></li>
+      <li><span class="flow-name">Your downloads</span><span class="flow-note">PDFs or a ZIP, saved like any download</span></li>
+    </ol>
+    <div class="flow-side">
+      <span class="flow-name">Polar license check</span>
+      <span class="flow-note">Only after you enter a license key. It gets the key, never form data.</span>
+    </div>
+    <figcaption id="flow-caption" class="visually-hidden">Responses go from Microsoft Forms to your browser, which makes the PDFs and saves them to your downloads. The only other connection is a license check with Polar, which carries the key and no form data.</figcaption>
+  </figure>
+
+  <ul class="facts">
+    <li><strong>Nothing from your forms is sent anywhere.</strong> Responses stay in memory while you export, then they're gone.</li>
+    <li><strong>No analytics, tracking or ads.</strong> Not in the extension, not on this website.</li>
+    <li><strong>No remote code.</strong> Everything the extension runs ships inside it.</li>
   </ul>
-  <p>Read the <a href="privacy.html">privacy policy</a>, or the <a href="it-admins.html">note for IT admins</a>.</p>
+  <p class="deep-links">Read the <a href="privacy.html">privacy policy</a>, or the <a href="it-admins.html">permissions and data flow for IT admins</a>.</p>
 </div></section>
 
 <section id="pricing"><div class="wrap">
