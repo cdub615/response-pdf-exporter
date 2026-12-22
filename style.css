@@ -15,6 +15,7 @@ nav a{text-decoration:none;font-size:15px}
 .button{display:inline-block;background:#fff;color:var(--teal);font-weight:700;padding:12px 22px;border-radius:8px;text-decoration:none}
 .soon{display:inline-block;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.5);border-radius:8px;padding:10px 18px;font-weight:700;font-size:18px;margin:0}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta .soon{background:none;border:2px dashed rgba(255,255,255,.45);font-size:15px;font-weight:600;align-self:center}
 .button.secondary{background:transparent;color:#fff;border:2px solid #fff}
 .hero .note{font-size:15px;margin-top:16px;color:#cbe7e7}
 section{padding:48px 0;border-bottom:1px solid var(--line)}

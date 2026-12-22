@@ -12,7 +12,7 @@ Placeholders still to fill in:
 
 | Placeholder | Where | Value |
 | --- | --- | --- |
-| `CHROME_STORE_URL`, `EDGE_STORE_URL` | index.html | store listing links, after submission; then uncomment the buttons and remove the "Coming soon" line |
+| `EDGE_STORE_URL` | index.html | Edge listing link once certified; replace the "Edge: coming soon" span with the commented Edge button (Chrome button is live) |
 | (done) | it-admins.html | store ids filled in: Chrome pogpookjfllejidbmoabajppofpmgicd, Edge geoioddaakoeghmaabnajiigkinlddba (Edge store id 0RDCKCXTNBGS) |
 
 Check: `grep -rn "_STORE_URL\|_EXTENSION_ID" *.html`
