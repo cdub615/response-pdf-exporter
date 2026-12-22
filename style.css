@@ -62,11 +62,11 @@ pre code{background:none;border:0;padding:0;font-size:inherit}
 /* Header */
 .site-header{position:sticky;top:0;z-index:10;background:rgba(252,253,253,.94);border-bottom:1px solid var(--line);-webkit-backdrop-filter:saturate(1.4) blur(8px);backdrop-filter:saturate(1.4) blur(8px)}
 .site-header .wrap{display:flex;align-items:center;gap:12px 28px;min-height:68px}
-.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:1.02rem;letter-spacing:-.005em;margin-right:auto}
+.brand{display:inline-flex;white-space:nowrap;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:1.02rem;letter-spacing:-.005em;margin-right:auto}
 .brand:hover{color:var(--ink);text-decoration:none}
 .brand img{width:30px;height:30px;flex:none}
 .site-nav{display:flex;gap:4px}
-.site-nav a{color:var(--ink);text-decoration:none;font-size:.95rem;font-weight:500;padding:8px 12px;border-radius:6px}
+.site-nav a{white-space:nowrap;color:var(--ink);text-decoration:none;font-size:.95rem;font-weight:500;padding:8px 12px;border-radius:6px}
 .site-nav a:hover{background:var(--mist);color:var(--ink)}
 .site-nav a[aria-current="page"]{color:var(--teal);font-weight:600}
 
@@ -101,12 +101,53 @@ table{border-collapse:collapse;width:100%;margin:16px 0 24px;font-size:.96rem}
 th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
 th{font-weight:650;background:var(--mist)}
 
-/* Legacy home blocks, replaced section by section in the redesign */
-.hero{background:var(--paper);padding:72px 0 56px}
-.hero p{font-size:1.2rem;color:var(--muted);max-width:36em}
-.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+/* Hero */
+.hero{padding:clamp(48px,7vw,96px) 0 clamp(64px,8vw,112px);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(40px,5vw,72px);align-items:center}
+.hero h1{max-width:12em}
+.hero .lede{margin-bottom:32px}
+.cta{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
 .soon{color:var(--muted);font-size:.95rem;font-weight:500;margin:0}
-.hero .note{font-size:.95rem}
+.assure{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:.94rem;color:var(--muted)}
+.assure li{margin:0;display:flex;align-items:center;gap:8px}
+.assure li::before{content:"";width:14px;height:14px;flex:none;background:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14"%3E%3Cpath d="M2.5 7.5l3 3 6-7" fill="none" stroke="%2303787c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/%3E%3C/svg%3E') center/contain no-repeat}
+
+/* The document stack: three exported responses, drawn in HTML so they stay sharp. Sized in em. */
+.stack{--s:10px;position:relative;margin:0;font-size:var(--s);width:46em;height:63em;justify-self:center}
+.sheet{position:absolute;width:36em;height:46.5em;padding:3em 3.2em;background:#fff;border:1px solid var(--line);border-radius:.4em;box-shadow:0 1px 2px rgba(30,43,46,.08),0 18px 40px -18px rgba(30,43,46,.35);font-family:var(--sans);color:#24302f;overflow:hidden}
+.sheet p{margin:0}
+.sheet .lh{display:flex;align-items:center;justify-content:space-between;font-size:1em;color:#6b7876;margin-bottom:2.4em}
+.sheet .mark{width:2.8em;height:2.8em;border-radius:.5em;background:var(--a);color:#fff;font:700 1.4em/2.8em var(--serif);display:grid;place-items:center;width:2em;height:2em;line-height:1}
+.sheet .t{font-size:1.8em;font-weight:700;line-height:1.2;margin-bottom:.3em}
+.sheet .m{font-size:.95em;color:#6b7876;margin-bottom:1.2em}
+.sheet .who{font-size:1.1em;margin-bottom:.6em}
+.sheet .sec{font-size:1.3em;font-weight:700;color:var(--a);border-bottom:1px solid var(--a);padding-bottom:.25em;margin:1em 0 .7em}
+.sheet .q{font-size:1.1em;line-height:1.35;margin-bottom:.85em}
+.sheet .q b{display:block;font-weight:650;margin-bottom:.15em}
+.sheet .q i{color:#6b7876}
+.sheet .foot{position:absolute;left:3.2em;right:3.2em;bottom:2em;display:flex;justify-content:space-between;font-size:.85em;color:#6b7876}
+.sheet.back-2{left:0;top:0;rotate:-5deg;translate:0 0}
+.sheet.back-1{left:10em;top:1em;rotate:4deg}
+.sheet.front{left:4.5em;top:11em;rotate:-1deg}
+.sheet.back-1,.sheet.back-2{background:#fbfcfc}
+.fname{position:absolute;left:calc(var(--s) * 6);top:calc(var(--s) * 59);display:inline-flex;align-items:center;gap:.6em;font:500 1.35em/1 var(--sans);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:.55em 1em .55em .8em;box-shadow:var(--shadow);white-space:nowrap;rotate:-1deg}
+.fname svg{width:1.1em;height:1.1em;color:var(--teal)}
+@media (prefers-reduced-motion:no-preference){
+  .sheet,.fname{animation:settle .8s cubic-bezier(.2,.7,.2,1) both}
+  .sheet.back-2{animation-delay:.05s}
+  .sheet.back-1{animation-delay:.12s}
+  .sheet.front{animation-delay:.2s}
+  .fname{animation-name:rise;animation-delay:.6s}
+}
+@keyframes settle{from{rotate:0deg;translate:0 16px;opacity:0}}
+@keyframes rise{from{translate:0 8px;opacity:0}}
+@media (max-width:1180px){.stack{--s:8.6px}}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .stack{--s:min(9px,(100vw - 2 * var(--gutter)) / 46)}
+}
+
+/* Legacy home blocks, replaced section by section in the redesign */
 main section{padding:64px 0}
 main section:nth-of-type(even){background:var(--mist)}
 .shot{width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius);margin:18px 0 6px;box-shadow:var(--shadow)}
@@ -122,7 +163,7 @@ main section:nth-of-type(even){background:var(--mist)}
 .tag{position:absolute;top:-12px;left:18px;background:var(--amber-tint);font-size:.8rem;font-weight:650;color:var(--amber);border:1px solid var(--amber);border-radius:999px;padding:1px 10px}
 .plans{margin:28px 0 8px}
 
-@media (max-width:760px){
+@media (max-width:860px){
   .site-header .wrap{flex-wrap:wrap;min-height:0;padding-top:10px;padding-bottom:4px;gap:6px 12px}
   .site-nav{order:3;width:calc(100% + 24px);margin:0 -12px;overflow-x:auto}
   .foot-grid{grid-template-columns:1fr 1fr}
